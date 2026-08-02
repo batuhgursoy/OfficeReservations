@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/APIs/">
+    <Project Path="OfficeReservation.API/OfficeReservation.API.csproj" />
+  </Folder>
+  <Folder Name="/Core/" />
+  <Folder Name="/Core/Application/">
+    <Project Path="OfficeReservation.Application/OfficeReservation.Application.csproj" />
+  </Folder>
+  <Folder Name="/Core/Domain/">
+    <Project Path="OfficeReservation.Domain/OfficeReservation.Domain.csproj" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="PROJECT_CONTEXT.md" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="OfficeReservation.Infrastructure/OfficeReservation.Infrastructure.csproj" />
+  </Folder>
+</Solution>
