@@ -1,4 +1,5 @@
-﻿using OfficeReservation.Domain;
+﻿using OfficeReservation.Application.DTOs;
+using OfficeReservation.Domain;
 using System;
 using System.Collections.Generic;
 using System.Text;

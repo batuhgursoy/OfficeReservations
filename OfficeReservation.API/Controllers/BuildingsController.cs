@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
 using OfficeReservation.Application.Abstraction.Repositories;
+using OfficeReservation.Application.DTOs;
 using OfficeReservation.Domain;
 
 namespace OfficeReservation.API.Controllers
@@ -10,27 +12,34 @@ namespace OfficeReservation.API.Controllers
     [ApiController]
     public class BuildingsController : ControllerBase
     {
-
+        private readonly IMapper _mapper;
         private readonly IBuildingRepository _buildingRepository;
 
-        public BuildingsController(IBuildingRepository buildingRepository)
+        public BuildingsController(IBuildingRepository buildingRepository, IMapper mapper)
         {
             this._buildingRepository = buildingRepository;
+            this._mapper = mapper;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllAsync()
         {
             var buildingList = await _buildingRepository.GetAllAsync();
-            return Ok(buildingList);
+
+            var dtoList = _mapper.Map<List<BuildingDto>>(buildingList);
+
+            return Ok(dtoList);
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> AddAsync(Building building)
+        public async Task<IActionResult> AddAsync(CreateBuildingDto createBuildingDto)
         {
-            await _buildingRepository.AddAsync(building);
-            return Ok();
+            var createdBuilding = _mapper.Map<Building>(createBuildingDto);
+
+            await _buildingRepository.AddAsync(createdBuilding);
+
+            return Ok(createBuildingDto);
         }
+
     }
 }
